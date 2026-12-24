@@ -1,0 +1,20 @@
+services:
+  api:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-nhailemariam99-blip}/zola-bet-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - /opt/betting-app/.env.prod
+
+  reconciliation-worker:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-nhailemariam99-blip}/zola-bet-worker:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - /opt/betting-app/.env.prod
+
+  ledger-audit:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-nhailemariam99-blip}/zola-bet-audit:${IMAGE_TAG:-latest}
+    restart: "no"
+    env_file:
+      - /opt/betting-app/.env.prod
+    volumes:
+      - /var/log/betting/audit-reports:/var/log/betting/audit-reports
